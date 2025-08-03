@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>All Products - Kalakruti Collection</title>   
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .card-title {
+      font-weight: 600;
+    }
+    .card img {
+      object-fit: cover;
+      height: 300px;
+    }
+    .product-price {
+      font-size: 1.1rem;
+    }
+  </style>
+</head>
+<body>
+
+  
+
+  <!-- All Products Section -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center fw-bold mb-5">All Products</h2>
+
+      <div class="row g-4">
+        <!-- Product 1 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR00vgwTNEFmps3W1pGPxMIXaJcxGyy2zZgqQ&s" class="card-img-top" alt="Wide-Leg Jeans">
+            <div class="card-body">
+              <h5 class="card-title">Black Wide-Leg Jeans</h5>
+              <p class="text-muted">by Kalakruti</p>
+              <div class="text-warning">★★★★☆</div>
+              <p class="product-price fw-bold mt-2">₹999 <del class="text-muted ms-2">₹1299</del></p>
+              <button class="btn btn-dark w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://libaskurti.com/cdn/shop/files/5645610_cleanup_feadc7b9-e3dc-464c-9ba7-850244e4db22.png?v=1749492849" class="card-img-top" alt="Cotton Kurti">
+            <div class="card-body">
+              <h5 class="card-title">Floral Cotton Kurti</h5>
+              <p class="text-muted">Elegant daily wear</p>
+              <div class="text-warning">★★★★★</div>
+              <p class="product-price fw-bold mt-2">₹799</p>
+              <button class="btn btn-dark w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://handcraftcustom.com/wp-content/uploads/2022/08/handcrafted-grass-sling-bag-032-600x600.jpg" class="card-img-top" alt="Sling Bag">
+            <div class="card-body">
+              <h5 class="card-title">Handcrafted Sling Bag</h5>
+              <p class="text-muted">Eco-friendly material</p>
+              <div class="text-warning">★★★☆☆</div>
+              <p class="product-price fw-bold mt-2">₹599</p>
+              <button class="btn btn-dark w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3SxaYxFbEVdKio8cLjGtJX5zcyE2oB9CK3Q&s" class="card-img-top" alt="Earrings">
+            <div class="card-body">
+              <h5 class="card-title">Oxidized Earrings</h5>
+              <p class="text-muted">Traditional touch</p>
+              <div class="text-warning">★★★★☆</div>
+              <p class="product-price fw-bold mt-2">₹349</p>
+              <button class="btn btn-dark w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://assets.ajio.com/medias/sys_master/root/20250609/NfrS/6845ea9855340d4b4f932785/-473Wx593H-701694537-pink-MODEL.jpg" class="card-img-top" alt="Kurta Set">
+            <div class="card-body">
+              <h5 class="card-title">Festive Kurta Set</h5>
+              <p class="text-muted">Perfect for occasions</p>
+              <div class="text-warning">★★★★★</div>
+              <p class="product-price fw-bold mt-2">₹1499</p>
+              <button class="btn btn-dark w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card h-100">
+            <img src="https://m.media-amazon.com/images/I/61rorcTqRLL._UY1100_.jpg" class="card-img-top" alt="Tote Bag">
+            <div class="card-body">
+              <h5 class="card-title">Printed Tote Bag</h5>
+              <p class="text-muted">Trendy & reusable</p>
+              <div class="text-warning">★★★☆☆</div>
+              <p class="product-price fw-bold mt-2">₹449</p>
+              <button class="btn btn-dark w-100">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <a href="DashboardComponent.html" class="btn btn-primary w-100 fw-bold">Details</a>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  document.querySelectorAll(".btn-dark").forEach((btn) => {
+    btn.addEventListener("click", function () {
+      const card = btn.closest(".card");
+      const title = card.querySelector(".card-title").innerText;
+      const image = card.querySelector("img").src;
+      const priceText = card.querySelector(".product-price").innerText.trim();
+      const discountedPrice = parseInt(priceText.replace("₹", "").split(" ")[0]);
+
+      const product = {
+        name: title,
+        image: image,
+        price: discountedPrice
+      };
+
+      // Get existing cart or empty array
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(product);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      alert(`${title} added to cart!`);
+      // Optional: redirect to cart.html
+      // window.location.href = 'cart.html';
+    });
+  });
+</script>
+
+</body>
+</html> 

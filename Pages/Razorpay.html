@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalakruti Collection Payment Modal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Toastify -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+</head>
+<body class="bg-light">
+
+  <!-- Button to open Modal -->
+  <div class="container mt-5">
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#paymentModal">Open Payment Modal</button>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Enter Shipping Details</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <form id="paymentForm">
+            <div class="mb-3">
+              <label for="name" class="form-label">Full Name</label>
+              <input type="text" id="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="address" class="form-label">Address</label>
+              <textarea id="address" class="form-control" required></textarea>
+            </div>
+            <div class="mb-3">
+              <label for="pincode" class="form-label">Pincode</label>
+              <input type="text" id="pincode" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="phoneNumber" class="form-label">Phone Number</label>
+              <input type="text" id="phoneNumber" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-success w-100">Buy Now</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Razorpay Script -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <!-- Toastify Script -->
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const form = document.getElementById('paymentForm');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const pincode = document.getElementById('pincode').value.trim();
+      const phoneNumber = document.getElementById('phoneNumber').value.trim();
+
+      if (!name || !address || !pincode || !phoneNumber) {
+        Toastify({
+          text: "All fields are required!",
+          duration: 2000,
+          gravity: "top",
+          position: "center",
+          backgroundColor: "#f44336",
+        }).showToast();
+        return;
+      }
+
+      const grandTotal = 500; // Example amount, update dynamically as needed
+
+      const addressInfo = {
+        name,
+        address,
+        pincode,
+        phoneNumber,
+        date: new Date().toLocaleDateString("en-US", {
+          month: "short", day: "2-digit", year: "numeric"
+        })
+      };
+      console.log("Address Info:", addressInfo);
+
+      const options = {
+        key: "rzp_test_YourKeyHere", // Replace with your Razorpay key
+        amount: parseInt(grandTotal * 100),
+        currency: "INR",
+        name: "E-Bharat",
+        description: "for testing purpose",
+        order_receipt: 'order_rcptid_' + name,
+        handler: function (response) {
+          console.log("Payment Success:", response);
+          Toastify({
+            text: "Payment Successful!",
+            duration: 2000,
+            gravity: "top",
+            position: "center",
+            backgroundColor: "#4CAF50",
+          }).showToast();
+          // Optionally store response.payment_id to backend/database
+        },
+        theme: {
+          color: "#3399cc"
+        }
+      };
+
+      const pay = new Razorpay(options);
+      pay.open();
+
+      pay.on('payment.failed', function (response){
+        console.error("Payment Failed:", response.error);
+        Toastify({
+          text: "Payment Failed!",
+          duration: 2000,
+          gravity: "top",
+          position: "center",
+          backgroundColor: "#f44336",
+        }).showToast();
+      });
+    });
+  </script>
+</body>
+</html>

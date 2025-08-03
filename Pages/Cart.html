@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body.dark-mode {
+      background-color: #282c34;
+      color: white;
+    }
+    .card-dark {
+      background-color: #202122 !important;
+      color: white !important;
+    }
+  </style>
+</head>
+<body class="pt-5" id="body">
+
+  <div class="container">
+    <h1 class="text-center mb-5 fw-bold">Cart Items</h1>
+    <div class="row">
+      <!-- Left Side: Cart Items -->
+      <div class="col-md-8 mb-4">
+        <div class="card mb-3 shadow border-0" id="cart-card">
+          <div class="row g-0">
+            <div class="col-md-4">
+              <img src="https://imagescdn.vanheusenindia.com/img/app/product/9/919749-11523703.jpg?auto=format&w=390" class="img-fluid rounded-start" alt="Product Image">
+            </div>
+            <div class="col-md-8 d-flex justify-content-between align-items-center px-3">
+              <div>
+                <h5 class="card-title fw-bold">Women's Black Wide-Leg Jeans</h5>
+                <p class="card-text mb-1">Jeans</p>
+                <p class="card-text text-muted fw-semibold">₹1299</p>
+              </div>
+              <div>
+                <button class="btn btn-outline-danger" title="Remove item">
+                    <i class="bi bi-trash-fill"></i>
+                  
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Summary -->
+      <div class="col-md-4">
+        <div class="card shadow border-0" id="summary-card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between">
+              <p>Subtotal</p>
+              <p>₹1200</p>
+            </div>
+            <div class="d-flex justify-content-between">
+              <p>Shipping</p>
+              <p>₹20</p>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between fw-bold mb-3">
+              <p>Total</p>
+              <p>₹1220</p>
+            </div>
+            
+            <a href="Modal.html" class="btn btn-primary w-100 fw-bold">Buy Now</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional: Dark Mode Toggle -->
+  <div class="position-fixed bottom-0 end-0 p-3">
+    <button class="btn btn-dark" onclick="toggleDarkMode()">Toggle Dark Mode</button>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      document.getElementById("cart-card").classList.toggle("card-dark");
+      document.getElementById("summary-card").classList.toggle("card-dark");
+    }
+    // Toggle dark mode manually (you can hook to a switch)
+    const isDark = false;
+    if (isDark) {
+      document.body.classList.add('dark-mode');
+    }
+
+    function removeItem(button) {
+      const card = button.closest('.card');
+      card.remove();
+    }
+  </script>
+
+</body>
+</html>
